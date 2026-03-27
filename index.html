@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Studies Class Recordings</title>
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-roboto@5.0.13/index.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #e94560, #0f3460, #533483);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #a0a0a0;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .play-info {
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.2), rgba(83, 52, 131, 0.2));
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 700px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .play-info svg {
+            width: 40px;
+            height: 40px;
+            fill: #e94560;
+            flex-shrink: 0;
+        }
+
+        .play-info-text {
+            color: #ffffff;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .play-info-text strong {
+            color: #e94560;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px 30px;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #e94560;
+        }
+
+        .stat-label {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .filter-section {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(135deg, #e94560, #533483);
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .video-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover {
+            border-color: rgba(233, 69, 96, 0.5);
+            box-shadow: 0 20px 40px rgba(233, 69, 96, 0.2);
+        }
+
+        .video-player {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000000;
+        }
+
+        .video-player iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-type {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(233, 69, 96, 0.9);
+            color: #ffffff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .video-type.seminar {
+            background: rgba(83, 52, 131, 0.9);
+        }
+
+        .video-type.paper {
+            background: rgba(15, 52, 96, 0.9);
+        }
+
+        .video-info {
+            padding: 25px;
+        }
+
+        .video-date {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #a0a0a0;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+
+        .video-date svg {
+            width: 16px;
+            height: 16px;
+            fill: #e94560;
+        }
+
+        .video-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .video-time {
+            color: #a0a0a0;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .video-time svg {
+            width: 14px;
+            height: 14px;
+            fill: #a0a0a0;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .watch-btn {
+            background: linear-gradient(135deg, #e94560, #533483);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .watch-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(233, 69, 96, 0.4);
+        }
+
+        .watch-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .watch-btn.secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .resources-section {
+            margin-top: 60px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 25px;
+        }
+
+        .resources-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+            background: linear-gradient(90deg, #e94560, #533483);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .resource-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .resource-card:hover {
+            border-color: rgba(233, 69, 96, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .resource-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #e94560, #533483);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .resource-icon svg {
+            width: 25px;
+            height: 25px;
+            fill: #ffffff;
+        }
+
+        .resource-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .resource-link {
+            color: #e94560;
+            text-decoration: none;
+            font-size: 0.9rem;
+            word-break: break-all;
+            transition: all 0.3s ease;
+        }
+
+        .resource-link:hover {
+            color: #533483;
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-text {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffffff;
+            font-size: 0.95rem;
+        }
+
+        .contact-item svg {
+            width: 18px;
+            height: 18px;
+            fill: #e94560;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.8rem;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-bar {
+                gap: 15px;
+            }
+
+            .stat-item {
+                min-width: 120px;
+                padding: 15px 20px;
+            }
+
+            .resources-section {
+                padding: 25px;
+            }
+
+            .play-info {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .copy-notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #e94560, #533483);
+            color: #ffffff;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .copy-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .now-playing {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(233, 69, 96, 0.3);
+            padding: 15px 30px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 999;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .now-playing.active {
+            display: flex;
+            transform: translateY(0);
+        }
+
+        .now-playing-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .now-playing-thumbnail {
+            width: 60px;
+            height: 60px;
+            background: rgba(233, 69, 96, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .now-playing-thumbnail svg {
+            width: 30px;
+            height: 30px;
+            fill: #e94560;
+        }
+
+        .now-playing-details {
+            min-width: 0;
+        }
+
+        .now-playing-title {
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 5px;
+        }
+
+        .now-playing-status {
+            color: #e94560;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .now-playing-status svg {
+            width: 16px;
+            height: 16px;
+            fill: #e94560;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .now-playing-close {
+            background: none;
+            border: none;
+            color: #a0a0a0;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .now-playing-close:hover {
+            color: #e94560;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">📚 Business Studies Recordings</div>
+            <p class="subtitle">Complete collection of 0 Defects Business Studies classes, seminars, and paper discussions</p>
+            
+            <div class="play-info">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/><path d="M0 0h24v24H0z" fill="none"/></svg>
+                <div class="play-info-text">
+                    <strong>▶️ Play videos directly on this page!</strong><br>
+                    Click the play button on any video to watch. You can also open in YouTube for full experience.
+                </div>
+            </div>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number">10</div>
+                <div class="stat-label">Total Videos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Seminars</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">6</div>
+                <div class="stat-label">Regular Classes</div>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <button class="filter-btn active" data-filter="all">All Videos</button>
+            <button class="filter-btn" data-filter="class">Regular Classes</button>
+            <button class="filter-btn" data-filter="seminar">Seminars</button>
+            <button class="filter-btn" data-filter="paper">Paper Class</button>
+        </div>
+
+        <div class="video-grid" id="videoGrid">
+            <!-- Videos will be inserted here by JavaScript -->
+        </div>
+
+        <div class="resources-section">
+            <h2 class="resources-title">📋 Additional Resources</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                    </div>
+                    <div class="resource-title">Registration Form</div>
+                    <a href="https://forms.gle/dVSjwNsHV9LxUoRJ7" class="resource-link" target="_blank">https://forms.gle/dVSjwNsHV9LxUoRJ7</a>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                    </div>
+                    <div class="resource-title">Official Website</div>
+                    <a href="https://www.myguiders.com" class="resource-link" target="_blank">www.myguiders.com</a>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    </div>
+                    <div class="resource-title">Recordings Guide</div>
+                    <a href="https://drive.google.com/file/d/1NJ-pCW6KJhj6mpDxCepduFt5ESLf06pZ/view" class="resource-link" target="_blank">View Guide</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p class="footer-text">⚠️ YouTube Live links may expire after broadcast. Use www.myguiders.com for recordings.</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    <span>Waruni: 0765624610</span>
+                </div>
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    <span>Hotline: 0117109698</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="now-playing" id="nowPlaying">
+        <div class="now-playing-info">
+            <div class="now-playing-thumbnail">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <div class="now-playing-details">
+                <div class="now-playing-title" id="nowPlayingTitle">Video Title</div>
+                <div class="now-playing-status">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+                    Now Playing
+                </div>
+            </div>
+        </div>
+        <button class="now-playing-close" onclick="closeNowPlaying()">×</button>
+    </div>
+
+    <div class="copy-notification" id="copyNotification">Link copied to clipboard!</div>
+
+    <script>
+        const videos = [
+            {
+                date: '2026-03-01',
+                time: '-',
+                title: 'Business 0 Defects Course Introduction Day 01 March 01 (Seminar 2)',
+                link: 'https://youtube.com/live/tkJWM87v1es?feature=share',
+                videoId: 'tkJWM87v1es',
+                type: 'seminar',
+                label: 'Seminar 2'
+            },
+            {
+                date: '2026-03-01',
+                time: '-',
+                title: 'Business 0 Defects Fun Course Lesson 02 Day 01 Feb 02 (Seminar 3)',
+                link: 'https://youtube.com/live/wkr_z6dRiis?feature=share',
+                videoId: 'wkr_z6dRiis',
+                type: 'seminar',
+                label: 'Seminar 3'
+            },
+            {
+                date: '2026-03-06',
+                time: '-',
+                title: 'Business 0 Defects Lesson 02 Day 02 March 06 (Seminar 7)',
+                link: 'https://youtube.com/live/zuQcL3kfy4o?feature=share',
+                videoId: 'zuQcL3kfy4o',
+                type: 'seminar',
+                label: 'Seminar 7'
+            },
+            {
+                date: '2026-03-08',
+                time: '-',
+                title: 'Business 0 Defects Small Course Lesson 05 Day 01 March 09 (Seminar 10)',
+                link: 'https://youtube.com/live/b0J-zsGAfTk?feature=share',
+                videoId: 'b0J-zsGAfTk',
+                type: 'seminar',
+                label: 'Seminar 10'
+            },
+            {
+                date: '2026-03-12',
+                time: '6:00 PM',
+                title: 'Business 0 Defects Fundamental Course Lesson 02 Day 03',
+                link: 'https://youtube.com/live/n3iKehHxwFc',
+                videoId: 'n3iKehHxwFc',
+                type: 'class',
+                label: 'Class'
+            },
+            {
+                date: '2026-03-16',
+                time: '6:00 PM',
+                title: 'Business 0 Defects FunCourse Lesson 01 Day 01',
+                link: 'https://youtube.com/live/z0lBNQZNWNI',
+                videoId: 'z0lBNQZNWNI',
+                type: 'class',
+                label: 'Class'
+            },
+            {
+                date: '2026-03-16',
+                time: '8:00 PM',
+                title: 'Business 0 Defects FunCourse Lesson 03 Day 01',
+                link: 'https://youtube.com/live/TyYu-eXAloQ?feature=share',
+                videoId: 'TyYu-eXAloQ',
+                type: 'class',
+                label: 'Class'
+            },
+            {
+                date: '2026-03-21',
+                time: '7:00 AM',
+                title: 'Paper Class Hope 01 Paper Discussion',
+                link: 'https://youtube.com/live/ZVdzRrIgGhU?feature=share',
+                videoId: 'ZVdzRrIgGhU',
+                type: 'paper',
+                label: 'Paper'
+            },
+            {
+                date: '2026-03-23',
+                time: '6:00 PM',
+                title: 'Business 0 Defects FunCourse Lesson 01 Day 02',
+                link: 'https://youtube.com/live/UiWkYWIKOVA',
+                videoId: 'UiWkYWIKOVA',
+                type: 'class',
+                label: 'Class'
+            },
+            {
+                date: '2026-03-23',
+                time: '8:00 PM',
+                title: 'Business 0 Defects Fundamental Course Lesson 03 Day 02',
+                link: 'https://youtube.com/live/Ri-A3py-p48',
+                videoId: 'Ri-A3py-p48',
+                type: 'class',
+                label: 'Class'
+            }
+        ];
+
+        let currentPlayingVideo = null;
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return date.toLocaleDateString('en-US', options);
+        }
+
+        function createVideoCard(video) {
+            return `
+                <div class="video-card" data-type="${video.type}" data-id="${video.videoId}">
+                    <div class="video-player">
+                        <span class="video-type ${video.type}">${video.label}</span>
+                        <iframe 
+                            id="video-${video.videoId}"
+                            src="https://www.youtube.com/embed/${video.videoId}" 
+                            title="${video.title}"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-date">
+                            <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+                            <span>${formatDate(video.date)}</span>
+                        </div>
+                        <div class="video-title">${video.title}</div>
+                        <div class="video-meta">
+                            <div class="video-time">
+                                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                                <span>${video.time}</span>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="watch-btn" onclick="playVideo('${video.videoId}', '${video.title.replace(/'/g, "\\'")}')">
+                                    <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;"><path d="M8 5v14l11-7z"/></svg>
+                                    Play Here
+                                </button>
+                                <a href="${video.link}" class="watch-btn secondary" target="_blank">
+                                    Open YouTube
+                                    <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:currentColor;"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderVideos(filter = 'all') {
+            const grid = document.getElementById('videoGrid');
+            const filteredVideos = filter === 'all' 
+                ? videos 
+                : videos.filter(v => v.type === filter);
+            
+            grid.innerHTML = filteredVideos.map(createVideoCard).join('');
+        }
+
+        function setupFilters() {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderVideos(btn.dataset.filter);
+                });
+            });
+        }
+
+        function playVideo(videoId, title) {
+            // Stop all other videos
+            document.querySelectorAll('iframe').forEach(iframe => {
+                const src = iframe.src;
+                iframe.src = src.replace('?autoplay=1', '').replace('&autoplay=1', '');
+            });
+
+            // Play selected video
+            const iframe = document.getElementById(`video-${videoId}`);
+            if (iframe) {
+                let src = iframe.src;
+                if (!src.includes('autoplay')) {
+                    src += src.includes('?') ? '&autoplay=1' : '?autoplay=1';
+                }
+                iframe.src = src;
+            }
+
+            // Show now playing bar
+            currentPlayingVideo = videoId;
+            document.getElementById('nowPlayingTitle').textContent = title;
+            document.getElementById('nowPlaying').classList.add('active');
+
+            // Scroll to video
+            const card = document.querySelector(`[data-id="${videoId}"]`);
+            if (card) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function closeNowPlaying() {
+            // Stop current video
+            if (currentPlayingVideo) {
+                const iframe = document.getElementById(`video-${currentPlayingVideo}`);
+                if (iframe) {
+                    const src = iframe.src;
+                    iframe.src = src.replace('?autoplay=1', '').replace('&autoplay=1', '');
+                }
+            }
+            currentPlayingVideo = null;
+            document.getElementById('nowPlaying').classList.remove('active');
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const notification = document.getElementById('copyNotification');
+                notification.classList.add('show');
+                setTimeout(() => notification.classList.remove('show'), 2000);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderVideos();
+            setupFilters();
+        });
+    </script>
+</body>
+</html>
+
